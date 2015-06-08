@@ -38,8 +38,8 @@ private function getGlobalFilterKeys($items, $projects) {
           'left', FALSE);
   $this->db->join('groupitem g1', 'l.ItemsID=g1.GroupID AND g1.OrderNumber=1', 
           'left', FALSE);
-  $this->db->join('items i', 'coalesce(g0.MemberID, g1.MemberID, l.ItemsID)=i.ItemsID', 
-          'inner', FALSE);
+  $this->db->join('items i', 'coalesce(g0.MemberID, g1.MemberID, 
+          l.ItemsID)=i.ItemsID', 'inner', FALSE);
   $this->db->where_in('k.ProjectsID', $projects);
   $this->db->where_in('i.itemsID', $items);
   $this->db->group_by('k.KeysID');
