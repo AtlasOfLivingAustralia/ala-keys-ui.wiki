@@ -53,8 +53,9 @@ private function getGlobalFilterKeys($items, $projects) {
       
       if (in_array($key['key_id'], $this->filterKeyIDs)) {
         $k = array_search($key['key_id'], $this->filterKeyIDs);
-        $this->filterKeys[$k]->filter_items = array_unique(array_merge($this->filterKeys[$k]->filter_items, 
-                $key['filter_items']));
+        $this->filterKeys[$k]->filter_items = array_unique(
+                array_merge($this->filterKeys[$k]->filter_items, 
+                  $key['filter_items']));
       }
       else {
         $this->filterKeys[] = (object) $key;
