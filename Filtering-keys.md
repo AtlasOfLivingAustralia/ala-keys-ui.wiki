@@ -68,16 +68,19 @@ private function getGlobalFilterKeys($items, $projects) {
 
 The `globalFilter` function initialises the `getGlobalFilterKeys` function, which creates the array of keys that will be converted to JSON later. The function takes as its argument the ID of a resource that contains a set of item IDs and project IDs. Currently, the resource is a record in the `globalfilter` table in the database, where the set of filtered items is stored in serialised form.
 
-The `getGlobalFilterKeys` function is recursive. It starts with an empty `filterKeys` array.
+The `getGlobalFilterKeys` function is recursive. It starts with an empty `filterKeys` array. The function runs the following SQL:
 
 ```sql
-SELECT k.ProjectsID, k.KeysID, k.TaxonomicScopeID, k.Name AS KeyName, group_concat(DISTINCT cast(l.ItemsID as char)), group_concat(DISTINCT i.Name)
+SELECT k.ProjectsID, k.KeysID, k.TaxonomicScopeID, k.Name AS KeyName, 
+  group_concat(DISTINCT cast(l.ItemsID as char)) AS Items
 FROM `keys` k
 JOIN leads l ON k.KeysID=l.KeysID
 LEFT JOIN groupitem g0 ON l.ItemsID=g0.GroupID AND g0.OrderNumber=0
 LEFT JOIN groupitem g1 ON l.ItemsID=g1.GroupID AND g1.OrderNumber=1
 JOIN items i ON coalesce(g0.MemberID, g1.MemberID, l.ItemsID)=i.ItemsID
-WHERE k.ProjectsID IN (11)
-AND i.ItemsID IN (&laquo;item ids&raquo;)
+WHERE k.ProjectsID IN («project IDs»)
+AND i.ItemsID IN («item IDs»)
 GROUP BY k.KeysID;
 ```
+
+For each record in the query result, it checks if the key is already in `filterKeys`. If it isn't, the key is added to the `filterKeys` array and the `TaxonomicScopeID` is added to the `newItems` array. If the key is already in the `filterKeys` array, the array of `Items` from the record is merged with that from the key already in the set. If, at the end of the loop, there are any items in the `newItems` array, the `newItems` array is passed to the `getGlobalFilterKeys` function. This goes on until the query doesn't return records any more (this should never take more than five or six iterations).
