@@ -1,4 +1,4 @@
-
+There are several types of errors that may occur in pathway keys that people try to upload into KeyBase.
 
 ###Singleton leads###
 
