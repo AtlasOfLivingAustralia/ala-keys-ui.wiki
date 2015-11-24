@@ -1,4 +1,4 @@
-There are various types of errors that may occur in pathway keys that people try to upload into KeyBase. As these errors may prevent the key from working and in the severest case might break the application, they need to be detected before a key is uploaded.
+There are various types of errors that may occur in key files that people try to upload into KeyBase. As these errors may prevent the key from working and in the severest case might break the application, they need to be detected before a key is uploaded.
 
 In the following the key to upload is taken as a delimited text file with three columns, the first column is the couplet number or from-node, the second column the lead-text and the third column the to-node. The to-node can be either another couplet in the key or a keyed-out item. The keyed-out item can be either a taxon or a sub-key. In SDD – the standard for descriptive data and the other format we would like KeyBase to be able to deal with – the from-node would be the Parent, the lead-text the Statement and the to-node either the Taxon (always in KeyBase exports at the moment) or the SubKey element.
 
