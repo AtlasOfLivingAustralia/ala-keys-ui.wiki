@@ -22,7 +22,7 @@ I tried to turn it around, _i.e._ the subordinate taxon as the main item and the
 ```
 
 Probably better is something like this:
-```javascript
+```json
 {
   "item_id":"37941",
   "item_name":"Cunoniaceae",
@@ -31,7 +31,7 @@ Probably better is something like this:
 }
 ```
 for "simple" items and 
-```javascript
+```json
 {
   "item_id":"37943",
   "item_name":"Cunoniaceae (Eucryphia)",
@@ -54,7 +54,7 @@ for "simple" items and
 }
 ```
 or
-```javascript
+```json
 {
   "item_id":"37943",
   "item_name":"Cunoniaceae (Eucryphia)",
