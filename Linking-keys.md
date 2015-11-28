@@ -8,7 +8,7 @@ I resolved this by creating the ability to put another link in. You actually see
 
 I tried to turn it around, _i.e._ the subordinate taxon as the main item and the parent (or ancestor) as the extra item, but that broke something else, so in the end I decided to have a "compound" item with two member items, the _parent_ and the _child_. In the JSON of the web service I currently have it in a possibly rather confusing (not to me) way, like so:
 
-```javascript
+```json
 {
   "item_id":"37943",
   "item_name":"Cunoniaceae",
